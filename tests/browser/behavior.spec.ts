@@ -7,7 +7,6 @@ test('на паузе выход босса ждёт', async ({ page }) => {
   await page.goto('/');
   await waitForGame(page);
   await page.click('[data-mode=boss]');
-  await page.click('#play');
   await page.click('#bossPlay');
   const result = await page.evaluate(() => {
     const { fx, game } = window.__game.state;

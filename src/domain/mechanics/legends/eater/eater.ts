@@ -42,6 +42,7 @@ export const eater: Legend<EaterBattle> = {
   ],
   extra: freshEater,
   setup: battle => standBody(battle.field, battle.body),
+  fallMs: battle => EATER.fallMs[battle.phase],
   beforeSpawn: orderIfHungry,
   resolve: resolveEater,
   enterPhase: enterEaterPhase,

@@ -3,12 +3,11 @@ import { useState } from 'react';
 import type { ModeKey } from '../../../domain/types';
 import { keys } from '../../../domain/common/utils';
 import { MODES } from '../../../domain/content/modes';
-import { climb, game } from '../../../domain/state/state';
+import { climb } from '../../../domain/state/state';
 import { bestScore, isPure } from '../../../domain/rules/mode';
 import { ROGUE_FLOORS, runFloors } from '../../../domain/rules/run-floors';
 import { runBest } from '../../../domain/mechanics/run/run-best';
-import { openSelectedMode } from '../../../domain/mechanics/match/match';
-import { selectMode } from '../../../domain/mechanics/match/modes';
+import { openMode } from '../../../domain/mechanics/match/match';
 import { savedRun } from '../../../domain/mechanics/run/run-save';
 import { drawBossSprite } from '../../canvas/sprites/boss-sprites';
 import { el } from '../../common/dom';
@@ -30,9 +29,6 @@ export function MenuScreen() {
         ))}
       </div>
       <div className="menu-actions">
-        <button className="btn primary big" id="play" type="button" onClick={openSelectedMode}>
-          Играть
-        </button>
         <button className="btn" id="help2" type="button" onClick={openHelp}>
           Как играть
         </button>
@@ -46,7 +42,6 @@ export function MenuScreen() {
 
 function ModeCard({ mode }: { mode: ModeKey }) {
   const { name, music, theme } = MODES[mode];
-  const isSelected = useGameState(() => game.mode === mode);
   const [info] = useState(() => modeInfo(mode)); // меню открывается заново после каждой партии
   return (
     <SceneCard
@@ -55,10 +50,8 @@ function ModeCard({ mode }: { mode: ModeKey }) {
       info={info}
       music={music}
       theme={theme}
-      isSelected={isSelected}
       paint={mode === 'boss' ? drawBossCrowd : undefined}
-      onClick={() => selectMode(mode)}
-      onDoubleClick={openSelectedMode} // режим уже выбран первым кликом
+      onClick={() => openMode(mode)}
     />
   );
 }

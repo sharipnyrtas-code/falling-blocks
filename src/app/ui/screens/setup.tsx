@@ -1,22 +1,27 @@
-/** перед партией: тема и сложность в «Вопросах», режим ритма в «Ритмике», сохранённый забег в «Рогалике» */
+/** перед партией: тема и сложность в «Вопросах», режим ритма в «Ритмике», сложность и сохранённый забег в рогалике */
 import { useState } from 'react';
 import { keys } from '../../../domain/common/utils';
+import { LEGEND_FLOORS } from '../../../domain/config/modes/rogue-floors';
 import { RHYTHM_MODES } from '../../../domain/config/modes/rhythm-timing';
+import { DIFFICULTIES } from '../../../domain/config/shared/difficulty-levels';
 import { MODES } from '../../../domain/content/modes';
 import { RANDOM_TOPIC, TOPICS, TOPIC_KEYS } from '../../../domain/content/topics';
 import type { TopicChoice } from '../../../domain/types';
 import { game, settings } from '../../../domain/state/state';
+import { describeSpeed } from '../../../domain/rules/difficulty';
+import { bestScore } from '../../../domain/rules/mode';
+import { ROGUE_FLOORS } from '../../../domain/rules/run-floors';
 import { savedRun } from '../../../domain/mechanics/run/run-save';
 import { continueRun, openMenu, startGame } from '../../../domain/mechanics/match/match';
 import { chooseTopic } from '../../../domain/mechanics/match/modes';
 import { drawScene } from '../../canvas/scenery/scene';
 import { el } from '../../common/dom';
 import { Chips } from '../common/chips';
-import { DifficultyPicker } from '../common/difficulty-picker';
+import { DifficultyPicker, RunDifficultyCards } from '../common/difficulty-picker';
 import { SavedRunInfo } from '../common/saved-run';
 import { SceneCard } from '../common/scene-card';
 import { useGameState } from '../hooks/use-game-state';
-import { setQuizLevel, setRhythmMode } from '../settings';
+import { setQuizLevel, setRhythmMode, setRunLevel } from '../settings';
 
 export function SetupScreen() {
   const mode = useGameState(() => game.mode);
@@ -24,9 +29,11 @@ export function SetupScreen() {
   return (
     <section className="menu" id="setupScreen" data-shake>
       <h2 className="screen-title">{MODES[mode].name}</h2>
-      {mode === 'rhythm' && <RhythmSetup />}
+      {mode === 'classic' && <ClassicSetup />}
       {mode === 'quiz' && <QuizSetup />}
+      {mode === 'rhythm' && <RhythmSetup />}
       {saved && <SavedRunInfo saved={saved} />}
+      {mode === 'rogue' && <RunSetup hasSaved={saved !== null} />}
       <div className="menu-actions">
         <button
           className="btn primary big"
@@ -46,6 +53,33 @@ export function SetupScreen() {
         </button>
       </div>
     </section>
+  );
+}
+
+// выбирать здесь нечего: скорость у «Классики» одна
+function ClassicSetup() {
+  const best = useGameState(bestScore);
+  return (
+    <div className="panel setup-about">
+      <p>Только фигуры и ряды: ни вопросов, ни крафта, ни взрывов.</p>
+      <p>{describeSpeed(DIFFICULTIES.normal)}</p>
+      {best > 0 && <p>Рекорд: {best.toLocaleString('ru')}</p>}
+    </div>
+  );
+}
+
+// сложность выбирают только новому забегу: у сохранённого она своя
+function RunSetup({ hasSaved }: { hasSaved: boolean }) {
+  const level = useGameState(() => settings.runLevel);
+  return (
+    <>
+      <p className="screen-note">
+        {hasSaved
+          ? 'Сложность для нового забега:'
+          : `${ROGUE_FLOORS} этажей, на каждом босс, последние ${LEGEND_FLOORS} легендарные. Поле переносится из комнаты в комнату.`}
+      </p>
+      <RunDifficultyCards current={level} onPick={setRunLevel} />
+    </>
   );
 }
 
@@ -80,6 +114,7 @@ function TopicCard({ topic }: { topic: TopicChoice }) {
       isSelected={isSelected}
       paint={topic === 'random' ? drawAllTopics : undefined}
       onClick={() => chooseTopic(topic)}
+      title="Двойной клик: играть"
       onDoubleClick={startGame}
     />
   );

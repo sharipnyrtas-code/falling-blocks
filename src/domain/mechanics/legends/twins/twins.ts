@@ -45,13 +45,13 @@ export const twins: Legend<TwinsBattle> = {
       name: 'Кому достанется?',
       from: 1,
       rule: `Фигура ждёт в центре, а ты решаешь, какому глазу её отдать. Глаз, которого обходили ${plural(TWINS.ignoredMoves, 'ход', 'хода', 'ходов')} подряд, толкает свою постройку к середине.`,
-      help: `Ряд наверху ранит верхний глаз, внизу нижний. Следи за веками, их считают и значки рядом: чем шире открыт глаз, тем ближе толчок. Через ${seconds(TWINS.waitMs)} фигура улетит сама.`,
+      help: `Ряд наверху ранит верхний глаз, внизу нижний. Следи за веками, их считают и значки рядом: чем шире открыт глаз, тем ближе толчок. Через ${seconds(TWINS.waitMs[TWINS_PHASE.choice])} фигура улетит сама.`,
     },
     {
       name: 'В один голос',
       from: TWINS.unisonHealthShare,
       rule: `Глаза моргают вместе, и ${plural(TWINS.pairMoves, 'ход', 'хода', 'ходов')} подряд фигура раздваивается: одна летит вверх, другая вниз. Потом ${plural(TWINS.singleMoves, 'обычный ход', 'обычных хода', 'обычных ходов')}, и всё сначала.`,
-      help: 'Пара двигается вместе, и помеха одной держит обеих. Посади первую стрелкой в её сторону, и вторая освободится.',
+      help: `Пара двигается вместе, и помеха одной держит обеих. Посади первую стрелкой в её сторону, и вторая освободится. Одиночная ждёт в центре меньше: ${seconds(TWINS.waitMs[TWINS_PHASE.unison])}.`,
     },
     {
       name: 'Ярость',
@@ -95,7 +95,10 @@ export const twins: Legend<TwinsBattle> = {
       return down;
     }
     const survivor = survivorOf(battle);
-    if (!survivor) battle.wait = { left: TWINS.waitMs, limit: TWINS.waitMs };
+    if (!survivor) {
+      const limit = TWINS.waitMs[battle.phase];
+      battle.wait = { left: limit, limit };
+    }
     return launchAtCenter(battle.field, piece, survivor ?? 'down');
   },
 

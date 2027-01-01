@@ -40,10 +40,12 @@ export function loadSettings() {
   const rhythmMode = load('rhythm-mode'),
     quizLevel = load('quiz-level'),
     bossLevel = load('boss-level'),
+    runLevel = load('run-level'),
     bossMode = load('boss-mode');
   if (isKeyOf(RHYTHM_MODES, rhythmMode)) settings.rhythmMode = rhythmMode;
   if (isKeyOf(DIFFICULTIES, quizLevel)) settings.quizLevel = quizLevel;
   if (isKeyOf(DIFFICULTIES, bossLevel)) settings.bossLevel = bossLevel;
+  if (isKeyOf(DIFFICULTIES, runLevel)) settings.runLevel = runLevel;
   if (bossMode === 'campaign' || isKeyOf(BOSSES, bossMode)) boss.mode = bossMode;
   // раньше победы хранились списком, без сложности: считаем, что это была вторая, «Обычный»
   const wins = loadJson('boss-wins') ?? {};

@@ -40,6 +40,11 @@ export function setBossLevel(level: DifficultyKey) {
   save('boss-level', level);
 }
 
+export function setRunLevel(level: DifficultyKey) {
+  settings.runLevel = level;
+  save('run-level', level);
+}
+
 export function setQuizLevel(level: DifficultyKey) {
   settings.quizLevel = level;
   save('quiz-level', level);

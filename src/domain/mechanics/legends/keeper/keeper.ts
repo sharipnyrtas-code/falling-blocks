@@ -31,6 +31,7 @@ export const keeper: Legend<KeeperBattle> = {
     },
   ],
   extra: () => ({ cycle: createCycle(KEEPER.dialMoves), track: null, copy: null }),
+  fallMs: battle => KEEPER.fallMs[battle.phase],
   spawned(battle) {
     battle.track = startTrack(battle.flyer!);
   },

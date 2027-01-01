@@ -80,7 +80,6 @@ test('достижения: полученные отмечены, у остал
 test('полученное достижение выезжает карточкой, уезжает само, а счётчик в меню растёт', async ({ page }) => {
   const errors = await openGame(page, { 'achievement-count': `{"${LONG}":${long.need - 1}}` });
   await page.click('[data-mode=boss]');
-  await page.click('#play');
   await page.click('#bossPlay');
   await page.evaluate(async id => {
     const path = '/src/domain/mechanics/match/achievements.ts';
@@ -110,7 +109,7 @@ test('обучение: в первый раз только основы, одн
   await expect(page.locator('#guide')).toBeHidden();
   // в «Классике» больше ничего объяснять не надо
   await page.click('[data-mode=classic]');
-  await page.click('#play');
+  await page.click('#setupPlay');
   await expect(page.locator('#board')).toBeVisible();
   await expect(page.locator('#guide')).toBeHidden();
   await page.reload();
@@ -130,10 +129,7 @@ for (const [mode, title] of Object.entries(MODE_GUIDES))
   test(`правила режима открываются сами один раз, потом по кнопке: ${mode}`, async ({ page }) => {
     const errors = await openGame(page, { 'guide-modes': '' });
     const guide = page.locator('#guide');
-    const enter = async () => {
-      await page.click(`[data-mode=${mode}]`);
-      await page.click('#play');
-    };
+    const enter = () => page.click(`[data-mode=${mode}]`);
     await enter();
     await expect(page.locator('#guideTitle')).toHaveText(title);
     await expect(page.locator('#guideTabs')).toHaveCount(0); // только свой режим
@@ -146,12 +142,6 @@ for (const [mode, title] of Object.entries(MODE_GUIDES))
     await enter();
     await expect(page.locator('#menuScreen')).toHaveCount(0);
     await expect(guide).toBeHidden();
-    // у рогалика верхние кнопки закрыты карточками: сложность, сувенир, причмочка
-    if (mode === 'rogue')
-      await expect(async () => {
-        await page.keyboard.press('Digit1');
-        await expect(page.locator('#choiceScreen')).toHaveCount(0, { timeout: 200 });
-      }).toPass();
     await page.click('#help');
     await expect(page.locator('#guideTitle')).toHaveText(title);
     expect(errors).toEqual([]);
@@ -301,7 +291,7 @@ for (const [name, open, dialog] of [
   test(`${name} посреди игры ставят паузу`, async ({ page }) => {
     const errors = await openGame(page);
     await page.click('[data-mode=classic]');
-    await page.click('#play');
+    await page.click('#setupPlay');
     await page.click(open);
     await expect(page.locator(dialog)).toBeVisible();
     expect(await page.evaluate(() => window.__game.state.game.state)).toBe('pause');

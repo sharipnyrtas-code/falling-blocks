@@ -8,7 +8,7 @@ const canUseWebGL = (page: Page) =>
 
 async function startGame(page: Page) {
   await page.click('[data-mode=classic]');
-  await page.click('#play');
+  await page.click('#setupPlay');
 }
 async function openPictureTab(page: Page) {
   await page.click('#open');

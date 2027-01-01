@@ -1,4 +1,5 @@
 /** партия: старт, пауза, конец */
+import type { ModeKey } from '../../types';
 import { BOARD_COLUMNS, BOARD_ROWS, NEXT_PIECES } from '../../config/shared/board-size';
 import { isBossKey } from '../../content/bosses';
 import { MODES } from '../../content/modes';
@@ -177,25 +178,28 @@ export function openClimb() {
   emit('climbOpened');
 }
 
-// тема вопросов и сложность, вариант ритма, сохранённый забег рогалика
+// сложность, тема вопросов, вариант ритма, сохранённый забег рогалика
 function openSetup() {
   stage.clear();
+  leaveBoss();
+  run.active = false;
   game.state = 'idle';
+  closeChoice();
   emit('setupOpened');
 }
 
-// где есть что выбрать, перед партией свой экран
-export function openSelectedMode() {
-  if (game.mode === 'boss') openBattle();
-  else if (game.mode === 'climb') openClimb();
-  else if (game.mode === 'quiz' || game.mode === 'rhythm' || (game.mode === 'rogue' && savedRun('rogue')))
-    openSetup();
-  else startGame();
+// у каждого режима перед партией свой экран: там выбирают сложность и нажимают «Играть»
+export function openMode(mode: ModeKey) {
+  selectMode(mode);
+  if (mode === 'boss') openBattle();
+  else if (mode === 'climb') openClimb();
+  else openSetup();
 }
 
 // кнопка поверх поля: продолжить, начать заново или вернуться на свой экран
 export function continueGame() {
   if (boss.finished) openBattle();
-  else if (run.climb && game.state === 'over') openClimb();
+  else if (run.active && game.state === 'over')
+    openMode(game.mode); // там же сложность и мастерская
   else startGame();
 }

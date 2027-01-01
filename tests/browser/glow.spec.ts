@@ -5,7 +5,7 @@ import { openGame, readSaved } from './open-game';
 
 async function startGame(page: Page) {
   await page.click('[data-mode=classic]');
-  await page.click('#play');
+  await page.click('#setupPlay');
 }
 
 // сколько точек серого листа изменил слой: свет прибавляет, ЭЛТ затемняет. Свет и ЭЛТ на разных холстах.

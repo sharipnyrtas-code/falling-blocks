@@ -18,11 +18,13 @@ export const LAUNCHES: Record<string, Launch> = {
   climb: { mode: 'climb' },
 };
 
-// кнопка старта на экране перед партией; у классики и рогалика его нет, партия начнётся сразу
+// кнопка старта на экране перед партией: карточка в меню только открывает этот экран
 const START_BUTTONS: Record<string, string> = {
+  classic: '#setupPlay',
   quiz: '#setupPlay',
   rhythm: '#setupPlay',
   boss: '#bossPlay',
+  rogue: '#setupPlay',
   climb: '#climbPlay',
 };
 
@@ -30,9 +32,7 @@ const START_BUTTONS: Record<string, string> = {
 export async function openLaunch(page: Page, name: string) {
   const { mode, topic } = LAUNCHES[name];
   await page.click(`[data-mode=${mode}]`);
-  await page.click('#play');
-  const start = START_BUTTONS[mode];
-  if (start) await page.locator(start).waitFor();
+  await page.locator(START_BUTTONS[mode]).waitFor();
   if (mode === 'quiz') await page.click(`[data-topic=${topic}]`);
 }
 

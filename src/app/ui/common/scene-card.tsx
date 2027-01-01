@@ -14,7 +14,7 @@ interface SceneCardProps extends ComponentProps<'button'> {
   music: string;
   note?: string; // справа от описания
   theme: ThemeKey;
-  isSelected: boolean;
+  isSelected?: boolean; // без него карточка не выбирается, а сразу открывает
   paint?: (view: HTMLCanvasElement) => void; // поверх пейзажа; функция не должна меняться между обновлениями
 }
 
@@ -33,7 +33,6 @@ export function SceneCard({ name, info, music, note, theme, isSelected, paint, .
       type="button"
       aria-pressed={isSelected}
       style={themeStyle(theme)}
-      title="Двойной клик: играть"
     >
       <canvas className="scene-view" ref={view} />
       <strong>{name}</strong>

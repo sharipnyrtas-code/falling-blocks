@@ -69,6 +69,7 @@ export const magnitude: Legend<MagnitudeBattle> = {
     pin: null,
     pickaxes: MAGNITUDE.pickaxes,
   }),
+  fallMs: battle => MAGNITUDE.fallMs[battle.phase],
   act(battle, action, isRepeat) {
     if (action !== 'power') return false;
     if (!isRepeat) usePickaxe(battle);

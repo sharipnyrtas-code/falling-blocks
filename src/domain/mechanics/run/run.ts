@@ -1,20 +1,18 @@
 /** забег: старт, время, конец комнаты */
 import { shuffle } from '../../common/random';
-import { DIFFICULTIES, DIFFICULTY_KEYS } from '../../config/shared/difficulty-levels';
 import { SCORE_POINTS } from '../../config/shared/score-points';
-import { FIRST_RISING_MS, LEGEND_FLOORS } from '../../config/modes/rogue-floors';
+import { FIRST_RISING_MS } from '../../config/modes/rogue-floors';
 import { SURVIVE_ROOM } from '../../config/modes/rogue-rooms';
 import { BOSS_ORDER } from '../../content/bosses';
 import { ROOMS } from '../../content/cards';
 import { emit } from '../../events/events';
 import { clock } from '../../ports/ports';
-import { climb, game, run } from '../../state/state';
+import { climb, game, run, settings } from '../../state/state';
 import { climbRules } from '../../rules/climb';
-import { describeRun, describeSpeed, difficulty } from '../../rules/difficulty';
-import { ROGUE_FLOORS, newBossFloors } from '../../rules/run-floors';
+import { difficulty } from '../../rules/difficulty';
+import { newBossFloors } from '../../rules/run-floors';
 import { achieve } from '../match/achievements';
 import { resetCat } from '../field/cat';
-import { openChoice } from '../rewards/choice';
 import { earnShards, packForClimb } from './climb';
 import { resetFury, tickFury } from '../tools/fury';
 import { raiseGarbage } from '../field/garbage';
@@ -34,8 +32,7 @@ export function resetRun(prepareRun?: () => void) {
     floor: 1,
     room: 0,
     phase: 'start',
-    level: 'normal',
-    lives: DIFFICULTIES.normal.run.lives,
+    level: settings.runLevel, // у «Подъёма» вместо неё rules
     cards: {},
     souvenirs: [],
     relics: [],
@@ -74,6 +71,7 @@ export function resetRun(prepareRun?: () => void) {
   resetFury();
   resetCat();
   if (!active) return;
+  run.lives = difficulty().run.lives;
   // боссы по возрастанию силы, последний всегда Король; в рогалике случайные, в «Подъёме» все
   const others = shuffle(BOSS_ORDER.slice(0, -1)).slice(0, newBossFloors(run.climb) - 1);
   run.bosses = [...BOSS_ORDER.filter(k => others.includes(k)), BOSS_ORDER[BOSS_ORDER.length - 1]];
@@ -90,31 +88,7 @@ export function beginRun() {
       saveRun();
       startFirstRoom();
     });
-  if (run.climb) {
-    run.lives = difficulty().run.lives;
-    offerStartSouvenirs(() => packForClimb(enter));
-    return;
-  }
-  openChoice({
-    title: 'Насколько сложно?',
-    text: `${ROGUE_FLOORS} этажей, на каждом босс, последние ${LEGEND_FLOORS} легендарные`,
-    options: DIFFICULTY_KEYS.map(key => {
-      const d = DIFFICULTIES[key];
-      return {
-        icon: d.icon,
-        name: d.name,
-        kind: 'сложность',
-        text: describeRun(d),
-        note: describeSpeed(d),
-        rare: key === 'nightmare',
-        pick() {
-          run.level = key;
-          run.lives = d.run.lives;
-          offerStartSouvenirs(enter);
-        },
-      };
-    }),
-  });
+  offerStartSouvenirs(run.climb ? () => packForClimb(enter) : enter);
 }
 
 export function tickRun(dt: number) {

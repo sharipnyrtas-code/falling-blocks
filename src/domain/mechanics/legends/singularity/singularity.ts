@@ -150,6 +150,7 @@ export const singularity: Legend<SingularityBattle> = {
   }),
   setup: battle => placeCore(battle.field, battle.core),
   dress,
+  fallMs: battle => SINGULARITY.fallMs[battle.phase],
   act: playerAct,
   tick,
   spawned(battle) {

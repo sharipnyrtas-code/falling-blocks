@@ -99,7 +99,6 @@ describe('сувениры', () => {
   const start = (mode: 'rogue' | 'climb' = 'rogue') => {
     startMatch(mode);
     beginRun();
-    if (mode === 'rogue') pickChoice(1);
   };
 
   it.each(['rogue', 'climb'] as const)('в %s игрок выбирает один из трёх разных основных сувениров', mode => {

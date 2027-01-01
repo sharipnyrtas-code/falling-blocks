@@ -269,5 +269,6 @@ export const settings: Settings = {
   quizTopic: 'nature', // тема «Вопросов»
   quizLevel: 'normal', // сложность «Вопросов», ключ DIFFICULTIES
   bossLevel: 'normal', // сложность битв, ключ DIFFICULTIES
+  runLevel: 'normal', // сложность рогалика, ключ DIFFICULTIES
   bossWins: {}, // побеждённые по отдельности: ключ → номер сложности
 };

@@ -49,6 +49,7 @@ export const architect: Legend<ArchitectBattle> = {
     battle.deck = addLedges(battle.field, deckCells(x, row, width));
     battle.plan = [planWork({ kind: 'demolish', cells: battle.deck }, FIRST_DEMOLISH_LOCKS)];
   },
+  fallMs: battle => ARCHITECT.fallMs[battle.phase],
   act(battle, action, isRepeat) {
     if (action !== 'power') return false;
     if (!isRepeat) battle.isXray = !battle.isXray;

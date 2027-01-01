@@ -105,7 +105,6 @@ export const LISTENERS: Listeners = {
   choiceOpened: () => {
     notifyUi();
     speaker.play('click');
-    if (game.mode === 'rogue') showModeGuideOnce('rogue'); // своего экрана у рогалика нет, первым открывается выбор
   },
   choiceChanged: () => {
     notifyUi();

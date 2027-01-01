@@ -400,6 +400,6 @@ describe('негодное сохранение пропадает молча', 
     disk.set('run-rogue', '{"version":1,"run"');
     Object.assign(game, { mode: 'rogue', state: 'idle' });
     continueRun();
-    expect(choice.open?.title).toBe('Насколько сложно?');
+    expect(choice.open?.title).toBe('Выбери стартовый сувенир');
   });
 });

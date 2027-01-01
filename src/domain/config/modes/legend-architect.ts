@@ -2,6 +2,7 @@
 export const ARCHITECT = {
   hp: 440,
   field: { width: 10, height: 20 },
+  fallMs: [500, 380], // пауза падения на клетку, по фазам
   rebuildFrom: 0.5, // «Перепланировка» начинается с этой доли здоровья
 };
 

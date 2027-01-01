@@ -4,6 +4,7 @@ import { PIECE } from '../shared/piece-shapes';
 export const KEEPER = {
   hp: 360,
   field: { width: 10, height: 20 },
+  fallMs: [500, 380], // пауза падения на клетку, по фазам
   dialMoves: 4, // делений на циферблате; число есть и в тексте фаз, рисунок рассчитан на четыре
   ghostHealthShare: 0.5, // с какой доли здоровья из часов выходит призрак
   echoPrepMoves: 2, // ходов от боя часов до падения эха; число есть и в тексте фазы

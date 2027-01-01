@@ -228,7 +228,7 @@ test('нажатия в такт дают комбо, режим запомин�
   await page.click('label:has(#rhythm-mode-hard)');
   await page.reload();
   await page.waitForFunction(() => window.__game);
-  await page.click('#play');
+  await page.click('[data-mode=rhythm]');
   await expect(page.locator('#rhythm-mode-hard')).toBeChecked();
   await page.click('#setupPlay');
   await expect.poll(() => place(page), { timeout: 8000 }).toBeGreaterThan(-2);

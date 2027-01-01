@@ -54,15 +54,15 @@ export const waitForGame = (page: Page) =>
 export async function playMatch(page: Page, pack: string, seed: number, seconds: number) {
   await page.goto('/');
   await waitForGame(page);
-  if (!['classic', 'rogue'].includes(pack)) await openLaunch(page, pack);
-  else await page.click(`[data-mode=${pack}]`);
+  await openLaunch(page, pack);
   await page.evaluate(n => {
     window.__game.seed(n);
     // у «Ритмики» одно зерно проверяет мягкий режим, другое хардкор
     window.__game.state.settings.rhythmMode = n === 7 ? 'soft' : 'hard';
+    // а у рогалика сложность
+    window.__game.state.settings.runLevel = n === 7 ? 'normal' : 'nightmare';
   }, seed);
-  if (await page.isVisible('#play')) await page.click('#play');
-  else await pressStart(page);
+  await pressStart(page);
   return page.evaluate(runBot, { seed, seconds });
 }
 
@@ -268,8 +268,8 @@ function runBot({ seed, seconds }: { seed: number; seconds: number }) {
       else if (game.state === 'over' && n % 60 === 0) {
         log.push(describe(Math.round((n * 16) / 1000)));
         document.getElementById('start')!.click();
-        // у битвы и «Подъёма» кнопка ведёт на свой экран
-        for (const id of ['bossPlay', 'climbPlay']) document.getElementById(id)?.click();
+        // у битвы, рогалика и «Подъёма» кнопка ведёт на свой экран
+        for (const id of ['bossPlay', 'setupPlay', 'climbPlay']) document.getElementById(id)?.click();
       }
     }
     if (n % 625 === 0) log.push(describe((n * 16) / 1000));

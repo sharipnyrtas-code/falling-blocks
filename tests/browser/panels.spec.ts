@@ -530,7 +530,6 @@ test('забег: жизни, цель, ярость по клику и сбор
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   const errors = await openGame(page);
   await play(page, 'rogue');
-  await page.keyboard.press('Digit1'); // сложность
   await expect(page.locator('#choiceTitle')).toHaveText('Выбери стартовый сувенир');
   await page.keyboard.press('Digit1');
   await expect(page.locator('#choiceTitle')).toHaveText('С чего начнём?', { timeout: 10_000 });

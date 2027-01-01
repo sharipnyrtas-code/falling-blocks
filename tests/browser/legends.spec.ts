@@ -7,7 +7,6 @@ const BOSSES = ['magnitude', 'twins', 'eater', 'keeper', 'architect', 'singulari
 async function openBattle(page: Page, choice: string) {
   const errors = await openGame(page);
   await page.locator('#modes [data-mode="boss"]').click();
-  await page.locator('#play').click();
   await page.locator(`[data-legend="${choice}"]`).click();
   await page.locator('#bossPlay').click();
   await expect(page.locator('#cutscene')).toBeVisible();
@@ -103,7 +102,7 @@ test('пауза останавливает звук, а выход с неё в
 async function reachLegends(page: Page) {
   const errors = await openGame(page);
   await page.locator('#modes [data-mode="rogue"]').click();
-  await page.locator('#play').click();
+  await page.locator('#setupPlay').click();
   await page.locator('#choiceCards .card').first().waitFor();
   await page.evaluate(async () => {
     const { run, game } = window.__game.state;
@@ -255,7 +254,6 @@ test('рогалик: выход в меню с паузы заканчивае�
 test('«Подъём»: 13-й этаж, победа над Сингулярностью, осколки и новая ступень', async ({ page }) => {
   const errors = await openGame(page);
   await page.locator('#modes [data-mode="climb"]').click();
-  await page.locator('#play').click();
   await page.locator('#climbPlay').click();
   await page.locator('#choiceCards .card').first().waitFor();
   await page.evaluate(async legends => {
@@ -270,7 +268,6 @@ test('«Подъём»: 13-й этаж, победа над Сингулярно
   await page.reload();
   await expect(page.locator('#modes [data-mode="climb"]')).toContainText('этаж 13 из 13');
   await page.locator('#modes [data-mode="climb"]').click();
-  await page.locator('#play').click();
   await expect(page.locator('#savedRun')).toContainText('Впереди: Сингулярность');
   await page.locator('#climbContinue').click();
   await page.locator('#choiceSkip').click({ timeout: 10_000 });

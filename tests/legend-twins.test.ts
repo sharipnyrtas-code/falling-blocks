@@ -37,7 +37,7 @@ describe('Кому достанется', () => {
   it('фигура ждёт в центре, стрелка отправляет её к глазу, назад она не возвращается', () => {
     const battle = startBattle(twins);
     wait(battle, 3000);
-    expect(battle.wait!.left).toBeLessThan(TWINS.waitMs);
+    expect(battle.wait!.left).toBeLessThan(TWINS.waitMs[0]);
     const { y } = battle.flyer!;
     act(twins, battle, 'up', true); // стрелку держат с прошлого хода
     expect([battle.flyer!.y, !!battle.wait]).toEqual([y, true]);
@@ -52,7 +52,7 @@ describe('Кому достанется', () => {
   it('время вышло: фигура летит к глазу, которого обходили', () => {
     const battle = startBattle(twins);
     move(battle, 'up', 'drop');
-    wait(battle, TWINS.waitMs + 50);
+    wait(battle, TWINS.waitMs[0] + 50);
     expect([battle.wait, battle.flyer!.dir]).toEqual([null, 'down']);
   });
 

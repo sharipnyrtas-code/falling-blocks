@@ -721,5 +721,6 @@ export interface Settings {
   quizTopic: TopicChoice; // тема «Вопросов»
   quizLevel: DifficultyKey; // сложность «Вопросов»
   bossLevel: DifficultyKey; // сложность битв
+  runLevel: DifficultyKey; // сложность рогалика
   bossWins: Partial<Record<BossKey, number>>; // побеждённые по отдельности: ключ → номер сложности
 }
